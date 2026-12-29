@@ -68,6 +68,26 @@ fn invoke(mock: &MockApp, cmd: &str, args: Value) -> Result<Value, Value> {
 }
 
 #[test]
+fn main_window_allows_score_and_instrument_file_commands() {
+    // mock_context 不加载应用的 capabilities，这里使用构建时生成的权限。
+    let app = mock_builder().build(tauri::generate_context!()).unwrap();
+    let webview = WebviewWindowBuilder::from_config(&app, &app.config().app.windows[0])
+        .unwrap()
+        .build()
+        .unwrap();
+
+    for command in ["write_text_file", "read_text_file", "read_file"] {
+        assert!(
+            webview
+                .resolve_command_scope::<Value>("fs", command)
+                .unwrap()
+                .is_some(),
+            "主窗口缺少 plugin:fs|{command} 权限"
+        );
+    }
+}
+
+#[test]
 fn player_commands_use_frontend_argument_names() {
     let mock = mock_app(Settings::default());
     let timeline = json!({
