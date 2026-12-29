@@ -26,10 +26,10 @@
         { "pitch": 52, "code": "KeyD" },
         { "pitch": 53, "code": "KeyF" },
         { "pitch": 55, "code": "KeyG" },
-        { "pitch": 57, "code": "KeyN" },
+        { "pitch": 57, "code": "KeyH" },
         { "pitch": 59, "code": "KeyJ" }
       ]
     }
   ],
-  "timing": { "holdMs": 30, "minRepeatGapMs": 40, "sustain": false }
+  "timing": { "holdMs": 30, "minRepeatGapMs": 40, "sustain": true }
 }
